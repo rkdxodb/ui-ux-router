@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "updated": "2026-12-11",
+  "path_base": ".claude/skills",
+  "phases": {
+    "1_direction": "미학·컨셉",
+    "2_tokens": "컬러·폰트·간격",
+    "3_layout": "컴포넌트·반응형",
+    "4_audit": "접근성·품질 검수"
+  },
+  "routing": {
+    "max_selected": 3,
+    "one_per_cluster": "priority 최댓값 1개",
+    "load_order": [
+      "1_direction",
+      "2_tokens",
+      "3_layout",
+      "4_audit"
+    ]
+  },
+  "skills": [
+    {
+      "id": "frontend-design",
+      "load": {
+        "type": "file",
+        "path": "frontend-design/SKILL.md"
+      },
+      "source": "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
+      "author": null,
+      "phase": "1_direction",
+      "cluster": "aesthetic_direction",
+      "strengths": [
+        "주제·업종에 뿌리를 둔 미학 방향 설정 (팔레트 4–6색, 서체 역할, 레이아웃 컨셉)",
+        "AI가 기본값으로 만드는 디자인 패턴(크림+테라코타, SaaS 카드 키트, 대문자 eyebrow 등) 회피",
+        "계획 → 브리프 대조 → 구현 → 셀프 크리틱 2패스와 UX 카피 원칙"
+      ],
+      "triggers": [
+        "새 페이지·랜딩·사이트·앱 화면 디자인",
+        "리디자인, 리스타일, 분위기 바꾸기",
+        "AI 티 안 나게, 템플릿 같지 않게",
+        "컨셉, 무드, 브랜드 톤, 히어로 섹션",
+        "폰트·타이포그래피 선택",
+        "design, redesign, landing page, hero"
+      ],
+      "stack": [
+        "any"
+      ],
+      "conflicts_with": [],
+      "priority": 90,
+      "notes": "방향 설정 중에 2_tokens 산출물(색 hex, 서체 역할)까지 만든다. 다른 토큰 스킬과 함께 고르면 이 스킬의 토큰 계획이 기준이 된다. 사용자가 브리프에서 스타일을 못 박으면 그 지시가 우선."
+    },
+    {
+      "id": "dataviz",
+      "load": {
+        "type": "skill",
+        "name": "dataviz"
+      },
+      "source": "Claude Code 기본 제공 스킬",
+      "author": null,
+      "phase": "2_tokens",
+      "cluster": "data_visualization",
+      "strengths": [
+        "데이터 성격에 맞는 차트 형태 선택 휴리스틱",
+        "검증 스크립트가 딸린 차트 컬러 공식 (라이트/다크 일관, 접근성)",
+        "스탯 타일·KPI 줄·스파크라인·대시보드 배치와 툴팁·범례 규칙"
+      ],
+      "triggers": [
+        "차트, 그래프, 플롯, 데이터 시각화",
+        "대시보드, 분석 화면, KPI, 스탯 타일",
+        "히트맵, 스파크라인, 범례, 축, 툴팁",
+        "시리즈별 색, 차트 색상",
+        "chart, dashboard, analytics"
+      ],
+      "stack": [
+        "any"
+      ],
+      "conflicts_with": [],
+      "priority": 80,
+      "notes": "로컬 SKILL.md 없음: Skill 도구로 로딩. 기본 팔레트는 브랜드 중립 자리표시자라서, frontend-design과 함께 쓰면 시리즈 색을 frontend-design 토큰에서 파생한다."
+    },
+    {
+      "id": "vercel-react-best-practices",
+      "load": {
+        "type": "file",
+        "path": "vercel-react-best-practices/SKILL.md"
+      },
+      "source": "https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices",
+      "author": "vercel",
+      "phase": "3_layout",
+      "cluster": "react_performance",
+      "strengths": [
+        "데이터 페칭 워터폴 제거 (async-* 규칙)",
+        "번들 크기 최적화 (barrel import, dynamic import, 서드파티 지연 로딩)",
+        "리렌더·렌더링 성능 규칙 70개, 영향도 순 우선순위표"
+      ],
+      "triggers": [
+        "React 컴포넌트, Next.js 페이지 구현",
+        "데이터 페칭, 서버 컴포넌트, Suspense",
+        "번들 크기, 로딩 속도, 성능 최적화",
+        "느려요, 리렌더, 버벅임",
+        "React, Next.js, performance, bundle"
+      ],
+      "stack": [
+        "react",
+        "nextjs"
+      ],
+      "conflicts_with": [],
+      "priority": 75,
+      "notes": "스택이 React/Next.js일 때만 후보. 레이아웃·반응형 설계 규칙은 없고 구현 단계 성능 규칙만 다룬다. 세부 규칙은 rules/*.md에 있으니 필요한 접두사 파일만 연다."
+    },
+    {
+      "id": "web-design-guidelines",
+      "load": {
+        "type": "file",
+        "path": "web-design-guidelines/SKILL.md"
+      },
+      "source": "https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines",
+      "author": "vercel",
+      "phase": "4_audit",
+      "cluster": "ui_compliance_audit",
+      "strengths": [
+        "접근성 검사 (aria-label, 시맨틱 HTML, 포커스 표시, 헤딩 계층)",
+        "폼·애니메이션·다크모드·i18n·하이드레이션·터치 등 인터페이스 세부 규칙",
+        "file:line 형식의 짧은 리포트"
+      ],
+      "triggers": [
+        "UI 리뷰, UX 리뷰, 디자인 검수",
+        "접근성 점검, a11y, 키보드 포커스",
+        "베스트 프랙티스 확인, 완성 전 최종 점검",
+        "review my UI, audit design, check accessibility"
+      ],
+      "stack": [
+        "web"
+      ],
+      "conflicts_with": [],
+      "priority": 85,
+      "notes": "검사할 코드 파일이 있어야 한다. 규칙은 references/command.md에 고정돼 있고 네트워크에서 받지 않는다."
+    },
+    {
+      "id": "webapp-testing",
+      "load": {
+        "type": "file",
+        "path": "webapp-testing/SKILL.md"
+      },
+      "source": "https://github.com/anthropics/skills/tree/main/skills/webapp-testing",
+      "author": null,
+      "phase": "4_audit",
+      "cluster": "runtime_verification",
+      "strengths": [
+        "Playwright 파이썬 스크립트로 로컬 웹앱 실제 동작 검증",
+        "with_server.py로 개발 서버 수명 관리 (여러 서버 동시)",
+        "스크린샷·콘솔 로그·DOM 탐색으로 UI 버그 추적"
+      ],
+      "triggers": [
+        "E2E 테스트, Playwright, 자동화 테스트 스크립트",
+        "브라우저에서 실제로 동작하는지 확인",
+        "콘솔 에러, 화면 캡처, 클릭 흐름 재현",
+        "test my webapp, browser automation"
+      ],
+      "stack": [
+        "web"
+      ],
+      "conflicts_with": [],
+      "priority": 55,
+      "notes": "Claude 데스크톱 앱에서는 내장 브라우저(preview 도구)가 같은 확인을 하므로, 사용자가 다시 돌릴 수 있는 Playwright 스크립트를 원할 때만 고른다."
+    }
+  ],
+  "excluded": []
+}

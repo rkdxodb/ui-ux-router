@@ -1,0 +1,9 @@
+{
+  "name": "ui-skill-picker",
+  "version": "0.2.0",
+  "description": "UI/UX 작업에 필요한 스킬만 골라 조합하는 ui-ux-router 스킬과, 채팅 옆에서 스킬을 단계별로 고르는 사이드 패널",
+  "author": { "name": "rkdxodb" },
+  "homepage": "https://github.com/rkdxodb/ui-ux-router",
+  "repository": "https://github.com/rkdxodb/ui-ux-router",
+  "types": "./types/index.d.ts"
+}

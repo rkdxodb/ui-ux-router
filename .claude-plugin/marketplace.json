@@ -1,0 +1,5 @@
+{
+  "name": "ui-ux-router",
+  "owner": { "name": "rkdxodb" },
+  "plugins": [{ "name": "ui-skill-picker", "source": "./" }]
+}
