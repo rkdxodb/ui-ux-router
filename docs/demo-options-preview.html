@@ -6,6 +6,9 @@
   <title>예시 데모: 시안 비교 — 밀온 베이커리 오늘의 매장 보드 | ui-ux-router</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Gothic+Coding:wght@400;700&family=Nanum+Pen+Script&display=swap" />
   <style>
     :root {
       --canvas: #f4f4f1;
@@ -357,12 +360,6 @@
       padding: 20px;
     }
 
-    .compare-frame .mock-a-head { padding-bottom: 12px; margin-bottom: 16px; }
-    .compare-frame .mock-a-shop { font-size: 18px; }
-    .compare-frame .mock-a-kpi { grid-template-columns: 1fr; gap: 14px; padding-bottom: 16px; margin-bottom: 16px; }
-    .compare-frame .mock-a-num { font-size: 26px; }
-    .compare-frame .mock-a-num.sm { font-size: 20px; }
-    .compare-frame .mock-a-grid { grid-template-columns: 1fr; gap: 20px; }
     .compare-frame .mock-b-bar { gap: 6px; margin-bottom: 14px; }
     .compare-frame .mock-b-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
     .compare-frame .mock-b-cell { padding: 10px; }
@@ -379,136 +376,137 @@
     .compare-frame .mock-c-cta { min-height: 44px; font-size: 14px; }
 
     /* =====================================================================
-       시안 A: 종이 장부형 에디토리얼 (Paper Ledger — 순백·딥포레스트 모노톤)
+       시안 A: 포스 정산 영수증 (감열지 두 장 — 잉크 한 색, 볼펜 고침만 파랑)
+       종이 위는 프린터가 할 수 있는 것만: 글자 하나, 굵게와 두 배 크기.
+       줄 맞춤은 CSS 배치가 아니라 42칸 글자 격자(한글 2칸, 숫자·영문 1칸).
        ===================================================================== */
     .mock-a {
-      background: #fcfcfb;
-      color: #161f1b;
-      padding: 36px 40px 40px;
-      font-family: var(--sans);
+      --r-counter: #3B3E43;
+      --r-paper: #FBFBF8;
+      --r-ink: #222227;
+      --r-pen: #1D3FA6;
+      --r-mono: "Nanum Gothic Coding", "D2Coding", "GulimChe", "Gulim", monospace;
+      --r-hand: "Nanum Pen Script", cursive;
+      --r-edge-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='8'%3E%3Cpath d='M0 4L3 1.5 6 5 9 2 13 6 16 2.5 20 4.5 23 1 27 5.5 30 3 34 6 37 2 41 5 44 2.5 46 4V8H0Z'/%3E%3C/svg%3E");
+      --r-edge-bottom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='8'%3E%3Cpath d='M0 4L3 6.5 6 3 9 6 13 2 16 5.5 20 3.5 23 7 27 2.5 30 5 34 2 37 6 41 3 44 5.5 46 4V0H0Z'/%3E%3C/svg%3E");
+      container-type: inline-size;
+      background: radial-gradient(120% 80% at 50% 0%, #484B51 0%, var(--r-counter) 60%, #303236 100%);
+      color: #D7D8DB;
+      font-family: var(--r-mono);
+      padding: 32px 16px 40px;
     }
 
-    .mock-a-head {
+    .r-stage {
       display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      border-bottom: 2px solid #161f1b;
-      padding-bottom: 18px;
-      margin-bottom: 28px;
-      gap: 16px;
       flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 28px 40px;
     }
 
-    .mock-a-shop {
-      font-family: var(--serif);
-      font-size: 24px;
+    .r-roll { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35)) drop-shadow(0 16px 22px rgba(0, 0, 0, 0.35)); }
+    .r-roll.second { transform: rotate(0.5deg); }
+
+    .r-paper {
+      font-size: min(16px, calc((100cqi - 32px) / 21));
+      width: calc(21em + 28px);
+      padding: 24px 14px 28px;
+      color: var(--r-ink);
+      position: relative;
+      background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0) 8%, rgba(0, 0, 0, 0) 90%, rgba(0, 0, 0, 0.06)),
+        var(--r-paper);
+      -webkit-mask:
+        var(--r-edge-top) top left / 46px 8px repeat-x,
+        linear-gradient(#000 0 0) center / 100% calc(100% - 14px) no-repeat,
+        var(--r-edge-bottom) bottom left / 46px 8px repeat-x;
+              mask:
+        var(--r-edge-top) top left / 46px 8px repeat-x,
+        linear-gradient(#000 0 0) center / 100% calc(100% - 14px) no-repeat,
+        var(--r-edge-bottom) bottom left / 46px 8px repeat-x;
+    }
+
+    /* 감열 헤드 열이 고르지 않아 군데군데 흐리게 찍힌 자국 */
+    .r-paper::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      mix-blend-mode: lighten;
+      background:
+        radial-gradient(38% 5% at 28% 19%, rgba(251, 251, 248, 0.24), transparent 70%),
+        radial-gradient(30% 4% at 74% 47%, rgba(251, 251, 248, 0.2), transparent 70%),
+        radial-gradient(45% 6% at 40% 83%, rgba(251, 251, 248, 0.18), transparent 70%);
+    }
+
+    .r-ln { white-space: pre; line-height: 1.55; text-shadow: 0 0 0.4px rgba(34, 34, 39, 0.6); }
+    .r-ln.b, .r-ln b { font-weight: 700; }
+    .r-ln.dbl { font-size: 2em; line-height: 1.25; font-weight: 700; margin: 2px 0; }
+    .r-bar { display: inline-block; height: 0.62em; vertical-align: -0.04em; background: currentColor; }
+
+    .r-ln.row { line-height: 2.5; }
+    .r-key {
+      position: relative;
+      display: inline;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 2px;
+      background: none;
+      color: inherit;
+      font: inherit;
       font-weight: 700;
-      letter-spacing: -0.02em;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .r-key::after { content: ""; position: absolute; inset: -11px -7px; }
+    .r-key:disabled { opacity: 0.3; cursor: default; }
+    .r-key:focus-visible { outline: 2px solid var(--r-pen); outline-offset: 3px; }
+    @media (hover: hover) { .r-key:not(:disabled):hover { background: rgba(34, 34, 39, 0.1); } }
+
+    /* 볼펜 고침: 인쇄된 숫자에 줄을 긋고 새 숫자를 손으로 적는다 */
+    .r-n { position: relative; }
+    .r-n .r-pen { display: none; }
+    .r-n.edited::before {
+      content: "";
+      position: absolute;
+      left: -0.15em;
+      right: -0.15em;
+      top: 0.62em;
+      height: 1.6px;
+      border-radius: 1px;
+      background: var(--r-pen);
+      transform: rotate(-9deg);
+    }
+    .r-n.edited .r-pen {
+      display: block;
+      position: absolute;
+      left: 0.55em;
+      top: -1.05em;
+      font: 1.6em/1 var(--r-hand);
+      color: var(--r-pen);
+      white-space: nowrap;
+      transform: rotate(-7deg);
+      text-shadow: none;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .r-n.fresh .r-pen { animation: r-write 0.38s ease-out both; }
+      @keyframes r-write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
     }
 
-    .mock-a-date {
-      font-size: 13px;
-      color: #5a6660;
-      margin-top: 4px;
+    .r-after { width: calc(min(16px, (100cqi - 32px) / 21) * 21 + 28px); }
+    .r-hint { margin: 18px 2px 0; font-size: 13px; line-height: 1.6; color: #C3C5C9; }
+    .r-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* 나란히 보기: 정산서 윗부분만 찢어 낸 것처럼 보여 준다 */
+    .compare-frame .mock-a { padding: 24px 12px; }
+    .compare-frame .r-roll.second,
+    .compare-frame .r-after { display: none; }
+    .compare-frame .r-paper {
+      font-size: min(14px, calc((100cqi - 32px) / 21));
+      max-height: 640px;
+      overflow: hidden;
     }
-
-    .mock-a-status {
-      font-size: 12px;
-      color: #1f4d3a;
-      font-weight: 600;
-      border: 1px solid #bfd2c9;
-      background: #eef5f1;
-      padding: 5px 10px;
-      border-radius: 4px;
-    }
-
-    .mock-a-kpi {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr 1fr;
-      gap: 28px;
-      padding-bottom: 28px;
-      border-bottom: 1px solid #e4e7e5;
-      margin-bottom: 28px;
-    }
-
-    @media (max-width: 720px) {
-      .mock-a-kpi { grid-template-columns: 1fr; }
-    }
-
-    .mock-a-label {
-      font-size: 12px;
-      color: #616e68;
-      margin-bottom: 8px;
-    }
-
-    .mock-a-num {
-      font-family: var(--sans);
-      font-size: 36px;
-      line-height: 1.08;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.03em;
-    }
-
-    .mock-a-num.sm { font-size: 28px; }
-
-    .mock-a-sub {
-      margin-top: 8px;
-      font-size: 12.5px;
-      color: #215740;
-    }
-
-    .mock-a-sub.neutral { color: #5a6660; }
-
-    .mock-a-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 36px;
-    }
-
-    @media (max-width: 780px) {
-      .mock-a-grid { grid-template-columns: 1fr; }
-    }
-
-    .mock-a-sec-title {
-      font-size: 13px;
-      font-weight: 700;
-      margin: 0 0 14px;
-      display: flex;
-      justify-content: space-between;
-      color: #161f1b;
-    }
-
-    .mock-a-sec-title span {
-      font-weight: 400;
-      color: #6f7c76;
-      font-size: 12px;
-    }
-
-    .ledger-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-
-    .ledger-table th {
-      text-align: left;
-      font-weight: 500;
-      color: #6b7771;
-      font-size: 12px;
-      padding: 0 0 8px;
-      border-bottom: 1px solid #d5dbd8;
-    }
-
-    .ledger-table th:last-child,
-    .ledger-table td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
-
-    .ledger-table td {
-      padding: 10px 0;
-      border-bottom: 1px solid #eef0ef;
-    }
-
-    .ledger-low { color: #9a3412; font-weight: 600; }
 
     /* =====================================================================
        시안 B: 카운터 실무용 오퍼레이션 데스크 (Compact POS — 무채색 그라파이트)
@@ -791,7 +789,7 @@
       </div>
       <div class="controls">
         <div class="seg" role="tablist" aria-label="시안 선택">
-          <button type="button" role="tab" id="tab-a" aria-selected="true" data-plan="a">A안 · 종이 장부형</button>
+          <button type="button" role="tab" id="tab-a" aria-selected="true" data-plan="a">A안 · 정산 영수증형</button>
           <button type="button" role="tab" id="tab-b" aria-selected="false" data-plan="b">B안 · 카운터 POS형</button>
           <button type="button" role="tab" id="tab-c" aria-selected="false" data-plan="c">C안 · 고대비 현장형</button>
         </div>
@@ -805,7 +803,7 @@
     <section class="stage-single" id="stageSingle">
       <div class="viewport-shell">
         <div class="viewport-bar">
-          <span id="vpLabel">A안 미리보기 — 종이 장부형 에디토리얼 (1_direction + 2_tokens)</span>
+          <span id="vpLabel">A안 미리보기 — 포스 정산 영수증 (frontend-design + korean-humanizer)</span>
           <span class="viewport-url">가상 매장 · 예시 숫자</span>
         </div>
         <div class="viewport-body" id="vpHost"></div>
@@ -813,8 +811,8 @@
 
       <aside class="inspector">
         <div class="insp-head">
-          <div class="insp-code" id="inspCode">OPTION A · LOW DENSITY</div>
-          <h1 class="insp-title" id="inspTitle">종이 장부형 에디토리얼</h1>
+          <div class="insp-code" id="inspCode">A안 · 인쇄물 그대로</div>
+          <h1 class="insp-title" id="inspTitle">포스 정산 영수증</h1>
           <p class="insp-desc" id="inspDesc"></p>
         </div>
 
@@ -842,7 +840,7 @@
     <section class="stage-compare" id="stageCompare">
       <article class="compare-col">
         <div class="compare-head">
-          <strong>A안 · 종이 장부형</strong>
+          <strong>A안 · 정산 영수증형</strong>
           <button type="button" data-focus="a">크게 보기</button>
         </div>
         <div class="compare-frame" id="cmpA"></div>
@@ -866,70 +864,18 @@
 
   <template id="tpl-a">
     <div class="mock-a">
-      <div class="mock-a-head">
+      <div class="r-stage">
         <div>
-          <div class="mock-a-shop">밀온 베이커리 · 오늘의 마감 장부</div>
-          <div class="mock-a-date">2026년 12월 13일 일요일 · 오후 4시 10분 집계</div>
-        </div>
-        <span class="mock-a-status">오븐 3차 출고 완료</span>
-      </div>
-
-      <div class="mock-a-kpi">
-        <div>
-          <div class="mock-a-label">금일 누적 매출</div>
-          <div class="mock-a-num">₩1,482,000</div>
-          <div class="mock-a-sub">지난주 일요일 동시간대 대비 +14.2%</div>
+          <div class="r-roll"><article class="r-paper r-report" aria-label="중간 정산서"></article></div>
         </div>
         <div>
-          <div class="mock-a-label">결제 건수 · 객단가</div>
-          <div class="mock-a-num sm">164건</div>
-          <div class="mock-a-sub neutral">평균 ₩9,036 / 건</div>
-        </div>
-        <div>
-          <div class="mock-a-label">당일 생산 소진율</div>
-          <div class="mock-a-num sm">86%</div>
-          <div class="mock-a-sub neutral">잔여 28개 · 폐기 예상 0건</div>
+          <div class="r-roll second"><section class="r-paper r-slip" aria-label="주방 전달표"></section></div>
+          <div class="r-after">
+            <p class="r-hint">[-] [+]로 굽는 수량을 고칠 수 있어요.</p>
+          </div>
         </div>
       </div>
-
-      <div class="mock-a-grid">
-        <div>
-          <h3 class="mock-a-sec-title">시간대별 매출 추이 <span>08:00 – 16:00</span></h3>
-          <svg viewBox="0 0 420 156" width="100%" height="156" role="img" aria-label="시간대별 매출 추이 선 그래프">
-            <line x1="0" y1="30" x2="420" y2="30" stroke="#e9ecea" stroke-width="1" />
-            <line x1="0" y1="76" x2="420" y2="76" stroke="#e9ecea" stroke-width="1" />
-            <line x1="0" y1="122" x2="420" y2="122" stroke="#d5dbd8" stroke-width="1" />
-            <path d="M 16 108 L 76 86 L 136 42 L 196 26 L 256 54 L 316 68 L 376 84"
-                  fill="none" stroke="#1f4d3a" stroke-width="2.2" stroke-linejoin="round" />
-            <circle cx="196" cy="26" r="4" fill="#1f4d3a" />
-            <text x="196" y="16" text-anchor="middle" font-size="11" fill="#1f4d3a" font-weight="600">정점 ₩348,000</text>
-            <g font-size="11" fill="#6b7771">
-              <text x="16" y="142">08시</text>
-              <text x="76" y="142">10시</text>
-              <text x="136" y="142">11시</text>
-              <text x="196" y="142">12시</text>
-              <text x="256" y="142">14시</text>
-              <text x="316" y="142">15시</text>
-              <text x="376" y="142">16시</text>
-            </g>
-          </svg>
-        </div>
-
-        <div>
-          <h3 class="mock-a-sec-title">주요 품목 잔여 현황 <span>소진 임박 순</span></h3>
-          <table class="ledger-table">
-            <thead>
-              <tr><th>품목</th><th>판매 / 생산</th><th>잔여</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>소금빵</td><td>46 / 50</td><td class="ledger-low">4개</td></tr>
-              <tr><td>바질 치아바타</td><td>22 / 24</td><td class="ledger-low">2개</td></tr>
-              <tr><td>잠봉뵈르 바게트</td><td>25 / 30</td><td>5개</td></tr>
-              <tr><td>호두 캄파뉴</td><td>11 / 18</td><td>7개</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
+      <p class="r-sr r-live" aria-live="polite"></p>
     </div>
   </template>
 
@@ -1061,22 +1007,22 @@
   <script>
     const PLANS = {
       a: {
-        code: 'A안 · 여백·브리핑 중심',
-        title: '종이 장부형 에디토리얼',
-        label: 'A안 미리보기 — 종이 장부형 에디토리얼 (frontend-design + dataviz)',
-        desc: '매장 주인이 아침·마감에 하루 흐름을 차분하게 훑어보는 문서형 화면입니다. 불필요한 카드 테두리를 덜어내고 타이포 위계와 선 그래프로 핵심 숫자에 시선을 모읍니다.',
+        code: 'A안 · 인쇄물 그대로',
+        title: '포스 정산 영수증',
+        label: 'A안 미리보기 — 포스 정산 영수증 (frontend-design + korean-humanizer)',
+        desc: '포스에서 뽑는 감열지 중간 정산서와 주방 전달표를 그대로 옮긴 화면입니다. 글꼴 하나, 잉크 한 색, 굵게와 두 배 크기만 쓰고 줄은 42칸 글자 격자로 맞춥니다. 수량을 고치면 인쇄된 숫자에 볼펜으로 줄을 긋고 새 숫자를 적습니다.',
         skills: [
           { id: 'frontend-design', phase: '1_direction', dropped: false },
-          { id: 'dataviz', phase: '2_tokens', dropped: false },
-          { id: 'vercel-react-best-practices', phase: '제외 (정적 HTML)', dropped: true },
+          { id: 'korean-humanizer', phase: '레지스트리 밖 · 이번에만', dropped: false },
+          { id: 'dataviz', phase: '제외 (차트 대신 글자 막대)', dropped: true },
         ],
         tokens: [
-          { name: '종이 배경', hex: '#FCFCFB' },
-          { name: '본문 잉크', hex: '#161F1B' },
-          { name: '딥 포레스트 강조', hex: '#1F4D3A' },
-          { name: '소진 임박 경고', hex: '#9A3412' },
+          { name: '카운터 배경', hex: '#3B3E43' },
+          { name: '감열지', hex: '#FBFBF8' },
+          { name: '인쇄 잉크', hex: '#222227' },
+          { name: '볼펜 고침', hex: '#1D3FA6' },
         ],
-        prompt: 'A안(종이 장부형 에디토리얼)으로 구현해줘.\n- 핵심 지표: 오늘 매출, 객단가, 소진율\n- 차트: 시간대별 매출 선 그래프\n- 혼합 요청 시 예: "A안 색감 + B안 오븐 스케줄 추가"',
+        prompt: 'A안(포스 정산 영수증)으로 구현해줘.\n- 42칸 글자 격자, 잉크 한 색, 굵게·두 배 크기만\n- 중간 정산서 + 주방 전달표 두 장\n- 수량을 고치면 볼펜 줄긋기와 손글씨 숫자\n- 혼합 요청 시 예: "A안 영수증 + B안 오븐 스케줄 추가"',
       },
       b: {
         code: 'B안 · 고밀도 실시간 운영',
@@ -1135,6 +1081,206 @@
       target.innerHTML = ''
       const tpl = document.getElementById('tpl-' + id)
       target.appendChild(tpl.content.cloneNode(true))
+      if (id === 'a') buildReceipt(target)
+    }
+
+    // ── A안: 포스 정산 영수증 ─────────────────────────────────
+    // B안·C안과 같은 가상 매장, 같은 시각(16:10), 같은 숫자를 쓴다.
+    const RECEIPT = {
+      shop: '밀온 베이커리',
+      date: '2026-12-13',
+      at: '16:10',
+      lastWeekSameTime: 1298000,
+      payments: 164,
+      startHour: 8,
+      hourly: [96000, 142500, 118000, 236500, 348000, 214000, 131500, 152000, 43500],
+      lowLimit: 5,
+      // 포스 상품명은 줄여 쓴다(잠봉뵈르 바게트 → 잠봉뵈르)
+      items: [
+        ['소금빵', 3500, 50, 46],
+        ['바질 치아바타', 5500, 24, 22],
+        ['잠봉뵈르', 8500, 30, 25],
+        ['호두 캄파뉴', 7800, 18, 11],
+        ['크루아상', 4500, 20, 11],
+        ['우유식빵', 6000, 36, 24],
+        ['에그타르트', 3200, 66, 54],
+        ['단팥빵', 2800, 54, 43],
+        ['소시지빵', 4000, 42, 31],
+        ['무화과 캄파뉴', 8000, 28, 17],
+        ['휘낭시에', 2500, 80, 62],
+      ].map(([name, price, baked, sold]) => ({ name, price, baked, sold, left: baked - sold, money: price * sold })),
+      // 주방 전달표: 잔량 5개 이하 품목과 오븐 출고 예정(B안 스케줄과 같음)
+      kitchen: [
+        ['소금빵', '16:25', 30],
+        ['바질 치아바타', '16:40', 16],
+        ['잠봉뵈르', '17:10', 20],
+      ],
+    }
+
+    function buildReceipt(root) {
+      const D = RECEIPT
+      const COLS = 42
+      const wide = c => /[ᄀ-ᇿ㄰-㆏가-힣※×]/.test(c)
+      const W = s => [...s].reduce((n, c) => n + (wide(c) ? 2 : 1), 0)
+      const padR = (s, n) => s + ' '.repeat(Math.max(0, n - W(s)))
+      const padL = (s, n) => ' '.repeat(Math.max(0, n - W(s))) + s
+      const lr = (a, b, n = COLS) => a + ' '.repeat(Math.max(1, n - W(a) - W(b))) + b
+      const center = (s, n = COLS) => { const r = n - W(s), l = Math.floor(r / 2); return ' '.repeat(l) + s + ' '.repeat(r - l) }
+
+      // parts: 문자열 | Node | { bar: 칸 수 }
+      function line(host, parts, cls = '', width = COLS) {
+        const d = document.createElement('div')
+        d.className = `r-ln ${cls}`.trim()
+        let used = 0
+        for (const p of [].concat(parts)) {
+          if (typeof p === 'string') { d.append(p); used += W(p) }
+          else if (p && p.bar != null) {
+            const s = document.createElement('span')
+            s.className = 'r-bar'; s.style.width = `${p.bar * 0.5}em`; s.setAttribute('aria-hidden', 'true')
+            d.append(s); used += p.bar
+          } else { d.append(p); used += W(p.dataset?.text ?? p.textContent) }
+        }
+        if (used > width) console.warn('격자 넘침', used, d.textContent)
+        host.append(d)
+        return d
+      }
+      const rule = (host, ch) => line(host, ch.repeat(COLS)).setAttribute('aria-hidden', 'true')
+      const blank = host => line(host, ' ').setAttribute('aria-hidden', 'true')
+
+      const won = n => new Intl.NumberFormat('ko-KR').format(n)
+      const pct = new Intl.NumberFormat('ko-KR', { style: 'percent', maximumFractionDigits: 1, signDisplay: 'always' })
+      const dowShort = new Intl.DateTimeFormat('ko-KR', { weekday: 'short' })
+      const two = n => String(n).padStart(2, '0')
+      const ymd = d => `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`
+      const shift = (d, days) => { const x = new Date(d); x.setDate(x.getDate() + days); return x }
+
+      const today = new Date(D.date + 'T12:00:00')
+      const lastWeek = shift(today, -7)
+      const revenue = D.items.reduce((s, it) => s + it.money, 0)
+      const sold = D.items.reduce((s, it) => s + it.sold, 0)
+      const baked = D.items.reduce((s, it) => s + it.baked, 0)
+      const low = D.items.filter(it => it.left <= D.lowLimit)
+
+      // 중간 정산서
+      const R = root.querySelector('.r-report')
+      line(R, center(D.shop), 'b')
+      line(R, center('[중 간 정 산]'), 'b')
+      blank(R)
+      line(R, `영업일자 : ${ymd(today)}(${dowShort.format(today)})`)
+      line(R, `정산시각 : ${D.at}`)
+      line(R, `비교기준 : ${ymd(lastWeek)}(${dowShort.format(lastWeek)}) ${D.at}`)
+      rule(R, '=')
+      line(R, lr('누적매출', won(revenue), COLS / 2), 'dbl', COLS / 2)
+      rule(R, '-')
+      const diff = revenue - D.lastWeekSameTime
+      line(R, lr('지난주 같은 시각', won(D.lastWeekSameTime)))
+      line(R, lr('증감', `${diff >= 0 ? '+' : '-'}${won(Math.abs(diff))} (${pct.format(diff / D.lastWeekSameTime)})`))
+      line(R, lr('결제건수', `${D.payments}건`))
+      line(R, lr('객단가', won(Math.floor(revenue / D.payments))))
+      line(R, lr('판매수량', `${sold}개`))
+      line(R, lr('잔량', `${baked - sold}개`))
+      line(R, lr(`품절임박(${D.lowLimit}개 이하)`, `${low.length}종`), 'b')
+      rule(R, '=')
+
+      const max = Math.max(...D.hourly), peak = D.hourly.indexOf(max)
+      line(R, lr('[시간대별 매출]', `최고 ${D.startHour + peak}시`), 'b')
+      rule(R, '-')
+      const BAR = 26
+      D.hourly.forEach((v, i) => {
+        const n = Math.max(1, Math.round((v / max) * BAR))
+        const row = line(R, [`${two(D.startHour + i)}시 `, { bar: n }, ' '.repeat(28 - n), padL(won(v), 9)], i === peak ? 'b' : '')
+        row.setAttribute('aria-label', `${D.startHour + i}시 ${won(v)}원`)
+      })
+      line(R, `  * ${D.startHour + D.hourly.length - 1}시는 ${D.at}까지`)
+      rule(R, '=')
+
+      line(R, lr('[품목별 매출]', '금액 순'), 'b')
+      line(R, padR('품목', 14) + padL('단가', 6) + '  ' + padL('판매/생산', 9) + ' ' + padL('금액', 10))
+      rule(R, '-')
+      ;[...D.items].sort((a, b) => b.money - a.money).forEach(it => {
+        line(R, padR(it.name, 14) + padL(won(it.price), 6) + '  ' + padL(`${it.sold}/${it.baked}`, 9) + ' ' + padL(won(it.money), 10))
+        if (it.left <= D.lowLimit) line(R, `  * 잔량 ${it.left}개`, 'b')
+      })
+      rule(R, '-')
+      line(R, padR('합계', 14) + ' '.repeat(8) + padL(`${sold}/${baked}`, 9) + ' ' + padL(won(revenue), 10), 'b')
+      rule(R, '=')
+      line(R, '※ 숫자는 예시 데이터입니다.')
+      line(R, `출력 ${ymd(today)} ${D.at}`)
+
+      // 주방 전달표
+      const S = root.querySelector('.r-slip')
+      const plan = D.kitchen.map(([name, out, qty]) => ({ name, out, suggested: qty, next: qty, left: D.items.find(it => it.name === name).left }))
+      const sum = key => plan.reduce((s, p) => s + p[key], 0)
+
+      line(S, center('[주 방 전 달 표]'), 'b')
+      blank(S)
+      line(S, `전달시각 : ${ymd(today)}(${dowShort.format(today)}) ${D.at}`)
+      line(S, `선정기준 : 잔량 ${D.lowLimit}개 이하`)
+      rule(S, '=')
+      line(S, padR('품목', 14) + padL('잔량', 4) + '  ' + padL('출고', 5) + '   ' + ' '.repeat(4) + '수량', 'b')
+      rule(S, '-')
+
+      // 인쇄된 숫자(제안값) + 볼펜 숫자(고친 값)
+      function numCell(value) {
+        const s = document.createElement('span')
+        s.className = 'r-n'
+        s.dataset.text = String(value)
+        const printed = document.createElement('span')
+        printed.textContent = String(value)
+        const pen = document.createElement('span')
+        pen.className = 'r-pen'
+        pen.setAttribute('aria-hidden', 'true')
+        s.append(printed, pen)
+        return s
+      }
+      const cells = []
+      plan.forEach((p, i) => {
+        const minus = document.createElement('button')
+        minus.type = 'button'; minus.className = 'r-key'; minus.textContent = '[-]'
+        minus.setAttribute('aria-label', `${p.name} 하나 줄이기`)
+        const plus = document.createElement('button')
+        plus.type = 'button'; plus.className = 'r-key'; plus.textContent = '[+]'
+        plus.setAttribute('aria-label', `${p.name} 하나 늘리기`)
+        const cell = numCell(p.suggested)
+        const lead = ' '.repeat(3 - W(String(p.suggested)))
+        const base = padR(p.name, 14) + padL(`${p.left}`, 4) + '  ' + padL(p.out, 5) + '   '
+        line(S, [base, minus, ' ', lead, cell, ' ', plus], 'row')
+        const step = d => { p.next = Math.max(0, Math.min(99, p.next + d)); render(i) }
+        minus.addEventListener('click', () => step(-1))
+        plus.addEventListener('click', () => step(1))
+        cells.push({ cell, minus, plus })
+      })
+      rule(S, '-')
+      const totalCell = numCell(sum('suggested'))
+      line(S, [padR('합계', 14) + ' '.repeat(18 + 3 - W(String(sum('suggested')))), totalCell, ' '.repeat(4)], 'b row')
+      rule(S, '=')
+      line(S, '※ 숫자는 예시 데이터입니다.')
+
+      const live = root.querySelector('.r-live')
+      function mark(cell, printed, now, fresh) {
+        const edited = now !== printed
+        const was = cell.querySelector('.r-pen').textContent
+        cell.classList.toggle('edited', edited)
+        cell.querySelector('.r-pen').textContent = edited ? String(now) : ''
+        if (fresh && edited && was !== String(now)) {
+          cell.classList.remove('fresh'); void cell.offsetWidth; cell.classList.add('fresh')
+          // 보기 전환 때 글씨 애니메이션이 다시 돌지 않도록 끝나면 뗀다
+          cell.addEventListener('animationend', () => cell.classList.remove('fresh'), { once: true })
+        }
+      }
+      function render(changed) {
+        plan.forEach((p, i) => {
+          mark(cells[i].cell, p.suggested, p.next, i === changed)
+          cells[i].minus.disabled = p.next <= 0
+          cells[i].plus.disabled = p.next >= 99
+        })
+        mark(totalCell, sum('suggested'), sum('next'), changed != null)
+        if (changed != null) {
+          const p = plan[changed]
+          live.textContent = `${p.name} ${p.next}개${p.next === p.suggested ? ', 처음 수량대로' : ', 직접 고침'}. 합계 ${sum('next')}개`
+        }
+      }
+      render(null)
     }
 
     function render(key) {
