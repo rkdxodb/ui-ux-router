@@ -23,6 +23,7 @@ declare module 'claude-code' {
       status: Shaped<string>
       outside: Shaped<Outside[]>
       extras: Shaped<string[]>
+      showOutside: Shaped<boolean>
     }
   }
 }

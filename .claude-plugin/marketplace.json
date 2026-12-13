@@ -1,5 +1,15 @@
 {
   "name": "ui-ux-router",
-  "owner": { "name": "rkdxodb" },
-  "plugins": [{ "name": "ui-skill-picker", "source": "./" }]
+  "owner": {
+    "name": "rkdxodb"
+  },
+  "metadata": {
+    "description": "UI/UX 스킬을 요청에 맞게 골라 조합하는 Claude Code 스킬과 사이드 패널"
+  },
+  "plugins": [
+    {
+      "name": "ui-skill-picker",
+      "source": "./"
+    }
+  ]
 }

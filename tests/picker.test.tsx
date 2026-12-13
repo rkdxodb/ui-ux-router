@@ -30,6 +30,7 @@ const FOLDERS = [
   { name: 'korean-humanizer', kind: 'dir', size: 0, mtimeMs: 0, isLink: false },
   { name: 'ui-ux-router', kind: 'dir', size: 0, mtimeMs: 0, isLink: false },
   { name: 'new-motion', kind: 'dir', size: 0, mtimeMs: 0, isLink: false },
+  { name: 'assets', kind: 'dir', size: 0, mtimeMs: 0, isLink: false },
   { name: 'notes.txt', kind: 'file', size: 10, mtimeMs: 1, isLink: false },
 ]
 
@@ -57,15 +58,21 @@ test('고르면 충돌과 같은 클러스터를 경고하고, 조합을 입력�
   const ui = await $.ui.mount({ ...PANE, surface: 'desktop' })
   await ui.press({ key: 'pick-frontend-design' })
   await ui.press({ key: 'pick-alt-direction' })
+  expect(await ui.find({ type: 'Text', text: /조합 확인 \(2개 선택\)/ })).toBeDefined()
   expect(await ui.find({ type: 'Text', text: /같은 역할\(aesthetic_direction\)/ })).toBeDefined()
 
   await ui.press({ key: 'pick-dataviz' })
   expect(await ui.find({ type: 'Text', text: /alt-direction와 dataviz는 지침이 상충/ })).toBeDefined()
 
+  // 검수 제외 4개 선택 시 권장 3개 초과 안내가 뜬다
+  await ui.press({ key: 'pick-react-perf' })
+  expect(await ui.find({ type: 'Text', text: /권장 3개\(검수 제외\)를 넘겼어요/ })).toBeDefined()
+
+  await ui.press({ key: 'pick-react-perf' })
   await ui.press({ key: 'pick-alt-direction' })
   expect(await ui.find({ type: 'Text', text: /충돌 없음/ })).toBeDefined()
-  expect(await ui.find({ type: 'Text', text: /빈 단계 4_audit: web-design-guidelines 후보/ })).toBeDefined()
-  expect(await ui.find({ type: 'Text', text: /빈 단계 3_layout: react-perf 후보 \(react 전용\)/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /빈 단계\(접근성·품질 검수\): web-design-guidelines 후보/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /빈 단계\(컴포넌트·반응형\): react-perf 후보 \(react 전용\)/ })).toBeDefined()
 
   await ui.press({ key: 'send' })
   expect(filled.startsWith('/ui-ux-router 직접 조합 모드')).toBe(true)
@@ -77,7 +84,7 @@ test('고르면 충돌과 같은 클러스터를 경고하고, 조합을 입력�
   await ui.unmount()
 })
 
-test('레지스트리 밖 스킬을 이번 조합에만 넣거나 등록을 요청한다', async ($, on) => {
+test('레지스트리 밖 스킬은 기본 접힘 상태이며, 펼치면 이번 조합에만 넣거나 등록을 요청한다', async ($, on) => {
   let filled = ''
   let draft = '빵집 대시보드 만들어줘'
   on('command.register', () => ({ value: { command: 'skill-picker' } }))
@@ -85,7 +92,10 @@ test('레지스트리 밖 스킬을 이번 조합에만 넣거나 등록을 요�
   on('command.list', () => ({ value: [{ name: 'ui-skill-picker:ui-ux-router', description: '', source: 'plugin' }] }))
   on('ui.open', () => ({ value: { isPlaced: true } }))
   on('fs.read', (_, e) => {
-    if (String(e.path).replace(/\\/g, '/').includes('.claude/skills/ui-ux-router')) throw new Error('ENOENT')
+    const p = String(e.path).replace(/\\/g, '/')
+    if (p.includes('.claude/skills/ui-ux-router')) throw new Error('ENOENT')
+    if (p.endsWith('assets/SKILL.md')) throw new Error('ENOENT')
+    if (p.endsWith('new-motion/SKILL.md')) return { value: '# new-motion' }
     return { value: REGISTRY }
   })
   on('fs.list', () => ({ value: FOLDERS }))
@@ -101,11 +111,15 @@ test('레지스트리 밖 스킬을 이번 조합에만 넣거나 등록을 요�
   const ui = await $.ui.mount({ ...PANE, surface: 'desktop' })
 
   expect(await ui.find({ type: 'Text', text: /플러그인 기본 레지스트리/ })).toBeDefined()
+  // 기본 접힘 상태에서는 레지스트리 밖 스킬 버튼이 노출되지 않는다
+  expect(await ui.find({ type: 'Button', key: 'extra-korean-humanizer' })).toBeUndefined()
 
-  // 제외 목록과, 폴더만 있고 등록 안 된 스킬이 보인다 (등록된 것·라우터·파일은 빠진다)
+  // 토글 버튼을 누르면 제외 목록과 SKILL.md가 있는 미등록 폴더만 보인다 (SKILL.md 없는 assets 폴더는 제외)
+  await ui.press({ key: 'toggle-outside' })
   expect(await ui.find({ type: 'Text', text: /한국어 산문 다듬기/ })).toBeDefined()
   expect(await ui.find({ type: 'Text', text: /스킬 폴더는 있지만 레지스트리에 없음/ })).toBeDefined()
   expect(await ui.find({ type: 'Button', key: 'extra-frontend-design' })).toBeUndefined()
+  expect(await ui.find({ type: 'Button', key: 'extra-assets' })).toBeUndefined()
   expect(await ui.find({ type: 'Button', key: 'extra-notes.txt' })).toBeUndefined()
 
   // 이번 조합에만 넣기: 레지스트리 스킬 없이도 보낼 수 있다
@@ -135,5 +149,17 @@ test('레지스트리 밖 스킬을 이번 조합에만 넣거나 등록을 요�
   // 선택 지우기는 이번에만 넣은 스킬도 지운다
   await ui.press({ key: 'clear' })
   expect(await ui.find({ type: 'Text', text: /아직 고른 스킬이 없어요/ })).toBeDefined()
+  await ui.unmount()
+})
+
+test('레지스트리 JSON 문법이 깨지면 파일 없음과 구분해 안내한다', async ($, on) => {
+  on('command.register', () => ({ value: { command: 'skill-picker' } }))
+  on('ui.open', () => ({ value: { isPlaced: true } }))
+  on('fs.read', () => ({ value: '{ invalid json' }))
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+
+  await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
+  const ui = await $.ui.mount({ ...PANE, surface: 'desktop' })
+  expect(await ui.find({ type: 'Text', text: /레지스트리 JSON 형식이 잘못됐어요/ })).toBeDefined()
   await ui.unmount()
 })
